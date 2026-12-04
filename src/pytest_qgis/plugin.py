@@ -452,6 +452,17 @@ def _load_qgis_settings(config: "Config") -> None:
     LOGGER.info("QGIS Settings loaded from %s", qgssettings.fileName())
 
 
+def _application_argv() -> list[bytes]:
+    """Arguments given to QgsApplication.
+
+    The program name must be passed: with Qt6, QtWebEngine aborts the process
+    when the application was created with an empty argument list.
+    The QgsApplication bindings expect bytes.
+    """
+    program = sys.argv[0] if sys.argv and sys.argv[0] else "pytest"
+    return [os.fsencode(program)]
+
+
 def _start_and_configure_qgis_app(config: "Config") -> None:
     global _APP, _CANVAS, _IFACE, _PARENT, _LEGEND_LAYERS_CONNECTED  # noqa: PLW0603
     settings: Settings = config._plugin_settings  # noqa: SLF001
@@ -474,7 +485,7 @@ def _start_and_configure_qgis_app(config: "Config") -> None:
     # Reuse the singleton app if pytest_configure runs again (pytester)
     if not settings.qgis_init_disabled and _APP is None:
         _APP = QgsApplication(
-            [],
+            _application_argv(),
             GUIenabled=settings.gui_enabled,  # noqa: SC200
             platformName=platform,
         )
