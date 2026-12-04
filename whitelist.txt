@@ -29,6 +29,7 @@ fids
 fixturenames
 fn
 formatter
+fsencode
 funcargs
 gdal
 geocode

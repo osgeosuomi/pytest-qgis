@@ -106,3 +106,9 @@ def test_crs_is_not_constructed_before_application():
     wkt_4326 = 'GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]]'
     crs = QgsCoordinateReferenceSystem.fromWkt(wkt_4326)
     assert crs.isValid()
+
+
+def test_application_has_program_name(qgis_app: "QgsApplication"):
+    """QtWebEngine aborts with Qt6 if the application has no program name."""
+    assert qgis_app.arguments()
+    assert qgis_app.arguments()[0]

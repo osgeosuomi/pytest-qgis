@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+* Pass the program name to `QgsApplication`, `QtWebEngine` aborted with Qt6 when creating a web view
+
 ## 5.0.2 - 2026-10-22
 
 ### Fixes
